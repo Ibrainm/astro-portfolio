@@ -1,0 +1,303 @@
+---
+const skillCategories = [
+  {
+    title: "Frontend",
+    subtitle: "Desarrollo de interfaces dinámicas y adaptativas",
+    badgeCount: "6 tecnologías",
+    headerIcon: "code",
+    skills: [
+      { name: "HTML", icon: "/icons/tecnologies/html5.svg" },
+      { name: "CSS", icon: "/icons/tecnologies/css.svg" },
+      { name: "TypeScript", icon: "/icons/tecnologies/typescript.svg" },
+      { name: "React", icon: "/icons/tecnologies/react_dark.svg" },
+      { name: "Tailwind ...", icon: "/icons/tecnologies/tailwindcss.svg" },
+      { name: "Next.js", icon: "/icons/tecnologies/nextjs.svg" }
+    ]
+  },
+  {
+    title: "Backend",
+    subtitle: "Bases de datos, arquitectura y lógica de servidor",
+    badgeCount: "3 tecnologías",
+    headerIcon: "server",
+    skills: [
+      { name: "Php", icon: "/icons/tecnologies/php.svg" },
+      { name: "Laravel", icon: "/icons/tecnologies/laravel.svg" },
+      { name: "PostgreS...", icon: "/icons/tecnologies/postgresql.svg" }
+    ]
+  },
+  {
+    title: "Herramientas",
+    subtitle: "Software, entorno y control de versiones",
+    badgeCount: "5 tecnologías",
+    headerIcon: "tool",
+    skills: [
+      { name: "Git", icon: "/icons/tecnologies/git.svg" },
+      { name: "Github", icon: "/icons/tecnologies/github.svg" },
+      { name: "Postman", icon: "/icons/tecnologies/postman.svg" },
+      { name: "VS Code", icon: "/icons/tecnologies/vsc.svg" },
+      { name: "NeonDat...", icon: "/icons/tecnologies/neon.svg" }
+    ]
+  }
+];
+---
+
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tech Stack</span>
+      <h2 class="section-title">Skills & Tecnologías</h2>
+      <div class="header-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      {skillCategories.map((category) => (
+        <div class="skill-card glass-panel">
+          <div class="card-header">
+            <div class="icon-badge">
+              {category.headerIcon === "code" && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              )}
+              {category.headerIcon === "server" && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+              )}
+              {category.headerIcon === "tool" && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              )}
+            </div>
+            
+            <div class="header-text">
+              <h3 class="category-title">{category.title}</h3>
+              <p class="category-subtitle">{category.subtitle}</p>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="skills-list">
+            {category.skills.map((skill) => (
+              <div class="skill-item">
+                <img src={skill.icon} alt={skill.name} class="tech-icon" width="24" height="24" />
+                <span class="skill-name">{skill.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="card-footer">
+            <span class="count-tag">{category.badgeCount}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-section {
+    padding-top: 140px;
+    padding-bottom: 80px;
+    position: relative;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-line {
+    width: 60px;
+    height: 3px;
+    background: var(--text-gradient);
+    border-radius: 2px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 92, 246, 0.05);
+  }
+
+  /* Header layout: Icon Badge on the TOP LEFT, Title and Subtitle CENTERED */
+  .card-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .icon-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .header-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding-left: 50px; /* Offset to prevent overlap with top-left badge if titles are wide */
+    padding-right: 10px;
+    box-sizing: border-box;
+  }
+
+  .category-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+    transition: color var(--transition-fast);
+  }
+
+  .skill-card:hover .category-title {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .category-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    max-width: 240px;
+  }
+
+  .card-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    margin-bottom: 1.75rem;
+  }
+
+  /* Body: 2-Column Grid Layout matching guia/skills.png exactly */
+  .skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1rem;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tech-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .skill-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Footer: Technology count badge aligned to the BOTTOM RIGHT */
+  .card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+  }
+
+  .count-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #a855f7;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-family: var(--font-heading);
+  }
+
+  @media (max-width: 1024px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+    .skills-section {
+      padding-top: 100px;
+    }
+  }
+</style>
+
+
+
+

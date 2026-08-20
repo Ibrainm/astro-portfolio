@@ -1,0 +1,372 @@
+---
+const experiences = [
+  {
+    id: "Exa",
+    company: "Sistemas Integrados Exa",
+    role: "Desarrollador Fullstack",
+    period: "Agosto 2024 - Febrero 2025",
+    bullets: [
+      "Colaboración en el desarrollo de 'Aprende Más', una plataforma de gestión educativa integral. Fui responsable del módulo de profesores, diseñando la arquitectura backend necesaria para las herramientas de administración de clases y soporte docente.",
+      "Diseñe y desarrollé una API RESTful en .NET 8.0 desde cero para gestionar el ciclo escolar completo (calificaciones, asistencias y tareas), asegurando el rendimiento y la calidad del servicio backend.",
+      "Implementé la lógica de servidor aplicando Programación Orientada a Objetos y Clean Architecture para garantizar la mantenibilidad y escalabilidad del proyecto.",
+      "Cree y diseñe plantillas eficientes con blazor, gestionando de forma segura la información y la lógica directamente desde los controladores del servidor. ",
+    ],
+  },
+  {
+    id: "ITSC",
+    company: "Instituto Tecnologico de Cuautla",
+    role: "Servicio Social",
+    period: "Agosto 2023 - Enero 2024",
+    bullets: [
+      "Departamento de gestión tecnológica y vinculación ",
+      "Revise los formatos de los estudiantes de servicio social.",
+      "Archive documentos, revise constancias de terminación de servicio social.",
+      "Atendí a estudiantes con dudas sobre la documentación del servicio social.",
+      "Realice tablas en excel para registrar los datos de los estudiantes.",
+    ],
+  },
+];
+---
+
+<section id="experience" class="experience-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Experiencia</span>
+      <h2 class="section-title">Experiencia profesional</h2>
+      <div class="header-line"></div>
+    </div>
+
+    <div class="tab-layout">
+      <!-- Tabs Column (Left) -->
+      <div class="tab-list-wrapper">
+        <div class="tab-list" role="tablist" aria-label="Job history tabs">
+          {
+            experiences.map((exp, idx) => (
+              <button
+                class={`tab-btn ${idx === 0 ? "active" : ""}`}
+                role="tab"
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`panel-${exp.id}`}
+                id={`tab-${exp.id}`}
+                data-index={idx}
+              >
+                <span>{exp.company}</span>
+              </button>
+            ))
+          }
+          <div class="tab-highlight"></div>
+        </div>
+      </div>
+
+      <!-- Content Column (Right) -->
+      <div class="tab-content-panel">
+        {
+          experiences.map((exp, idx) => (
+            <div
+              class={`tab-content ${idx === 0 ? "active" : ""}`}
+              id={`panel-${exp.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${exp.id}`}
+              hidden={idx !== 0}
+            >
+              <h3 class="role-title">
+                {exp.role} <span class="company-accent">@ {exp.company}</span>
+              </h3>
+              <span class="work-period">{exp.period}</span>
+
+              <ul class="work-bullets">
+                {exp.bullets.map((bullet) => (
+                  <li>
+                    <span class="bullet-arrow">▹</span>
+                    <span class="bullet-text">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupTabs() {
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+    const highlight = document.querySelector(".tab-highlight") as HTMLElement;
+
+    if (tabBtns.length === 0 || tabContents.length === 0 || !highlight) return;
+
+    function updateHighlight(activeBtn: HTMLElement) {
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile) {
+        // Horizontal slider
+        highlight.style.top = "auto";
+        highlight.style.height = "2px";
+        highlight.style.left = `${activeBtn.offsetLeft}px`;
+        highlight.style.width = `${activeBtn.offsetWidth}px`;
+      } else {
+        // Vertical slider
+        highlight.style.left = "0";
+        highlight.style.width = "2px";
+        highlight.style.top = `${activeBtn.offsetTop}px`;
+        highlight.style.height = `${activeBtn.offsetHeight}px`;
+      }
+    }
+
+    // Set initial position
+    const initialActive = document.querySelector(
+      ".tab-btn.active",
+    ) as HTMLElement;
+    if (initialActive) {
+      // Small timeout to ensure offsets are loaded
+      setTimeout(() => updateHighlight(initialActive), 100);
+    }
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", (e) => {
+        // Deactivate current active tab & content
+        tabBtns.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        tabContents.forEach((c) => {
+          c.classList.remove("active");
+          c.setAttribute("hidden", "true");
+        });
+
+        // Activate clicked tab & content
+        const targetBtn = e.currentTarget as HTMLElement;
+        targetBtn.classList.add("active");
+        targetBtn.setAttribute("aria-selected", "true");
+
+        const index = targetBtn.getAttribute("data-index");
+        if (index !== null) {
+          const activeContent = tabContents[parseInt(index)] as HTMLElement;
+          activeContent.classList.add("active");
+          activeContent.removeAttribute("hidden");
+        }
+
+        updateHighlight(targetBtn);
+      });
+    });
+
+    // Handle resize
+    window.addEventListener("resize", () => {
+      const currentActive = document.querySelector(
+        ".tab-btn.active",
+      ) as HTMLElement;
+      if (currentActive) {
+        updateHighlight(currentActive);
+      }
+    });
+  }
+
+  // Setup tabs on load
+  setupTabs();
+
+  // Setup tabs for client side SPA transitions (if any navigation library is used)
+  document.addEventListener("astro:page-load", setupTabs);
+</script>
+
+<style>
+  .experience-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    background: radial-gradient(
+      circle at 10% 20%,
+      rgba(18, 20, 24, 0.2) 0%,
+      transparent 100%
+    );
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-line {
+    width: 60px;
+    height: 3px;
+    background: var(--text-gradient);
+    border-radius: 2px;
+  }
+
+  .tab-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    min-height: 320px;
+  }
+
+  /* Left Tab list wrapper */
+  .tab-list-wrapper {
+    position: relative;
+  }
+
+  .tab-list {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-left: 2px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    width: 100%;
+  }
+
+  .tab-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  .tab-btn.active {
+    color: #ffffff;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Moving Tab highlight line */
+  .tab-highlight {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 52px; /* Matches tab padding + font line-height height */
+    background: var(--text-gradient);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+  }
+
+  /* Right Tab Content */
+  .tab-content-panel {
+    position: relative;
+  }
+
+  .tab-content {
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .role-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .company-accent {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  .work-period {
+    font-size: 0.85rem;
+    font-family: var(--font-heading);
+    color: var(--text-muted);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .work-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .work-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .bullet-arrow {
+    color: #a855f7; /* Accent color matching gradient */
+    font-size: 1.1rem;
+    line-height: 1.35;
+    user-select: none;
+  }
+
+  .bullet-text {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Responsive styling for tabs */
+  @media (max-width: 768px) {
+    .tab-layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .tab-list {
+      flex-direction: row;
+      border-left: none;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+      overflow-x: auto;
+      scrollbar-width: none; /* Firefox */
+    }
+
+    .tab-list::-webkit-scrollbar {
+      display: none; /* Safari and Chrome */
+    }
+
+    .tab-btn {
+      text-align: center;
+      padding: 1rem;
+      white-space: nowrap;
+      min-width: 120px;
+    }
+
+    .tab-highlight {
+      bottom: 0;
+      top: auto;
+      height: 2px;
+      width: 120px;
+    }
+  }
+</style>

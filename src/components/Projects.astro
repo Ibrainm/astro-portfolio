@@ -1,0 +1,108 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+
+const featuredProjects = [
+  {
+    title: "Cashtrackr",
+    description:
+      "CashTrackr es una aplicación SaaS (Software as a Service) de gestión de presupuestos y finanzas personales, potenciada por Inteligencia Artificial y respaldada por un modelo de suscripción Freemium / Pro integrado con Stripe.",
+    image: "/images/cashtrackr.png",
+    tags: ["Laravel", "Php", "React", "Postgresql"],
+    liveLink: "#",
+    gitLink: "https://github.com/Ibrainm/cashtracker",
+  },
+  {
+    title: "Meeti - Next",
+    description:
+      "Meeti es un clon de la plataforma Meetup que permite a los usuarios crear comunidades, suscribirse a ellas y organizar eventos tanto presenciales como virtuales.",
+    image: "/images/meeti.png",
+    tags: ["TypeScript", "Nextjs", "React", "PostgreSQL", "Drizzle ORM"],
+    isUnderConstruction: true,
+    gitLink: "https://github.com",
+  },
+];
+---
+
+<section id="projects" class="projects-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Showcase</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="header-line"></div>
+    </div>
+
+    <div class="projects-grid">
+      {
+        featuredProjects.map((project) => (
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            image={project.image}
+            tags={project.tags}
+            liveLink={project.liveLink}
+            gitLink={project.gitLink}
+            isUnderConstruction={project.isUnderConstruction}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-section {
+    background: radial-gradient(
+      circle at 90% 80%,
+      rgba(59, 130, 246, 0.04) 0%,
+      transparent 100%
+    );
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-line {
+    width: 60px;
+    height: 3px;
+    background: var(--text-gradient);
+    border-radius: 2px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
